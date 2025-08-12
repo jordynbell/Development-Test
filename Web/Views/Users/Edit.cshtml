@@ -1,0 +1,9 @@
+﻿@model Domain.Models.User
+<h2>Edit User</h2>
+<form method="post">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <div><input name="Name" value="@Model.Name" /></div>
+    <div><input name="Surname" value="@Model.Surname" /></div>
+    <div><input name="Email" value="@Model.Email" /></div>
+    <button type="submit">Save</button>
+</form>

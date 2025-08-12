@@ -1,0 +1,26 @@
+﻿@model List<Domain.Models.Group>
+
+<h2>Groups</h2>
+<p><a href="@Url.Action("Create")">Add Group</a></p>
+
+<table>
+    <thead>
+        <tr><th>Id</th><th>Name</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model)
+        {
+            <tr>
+                <td>@g.Id</td>
+                <td>@g.Name</td>
+                <td>
+                    <a href="@Url.Action("Edit", new { id = g.Id })">Edit</a> |
+                    <a href="@Url.Action("Manage", new { id = g.Id })">Manage Members</a> |
+                    <form method="post" action="@Url.Action("Delete", new { id = g.Id })" style="display:inline">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

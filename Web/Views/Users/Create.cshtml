@@ -1,0 +1,8 @@
+﻿@model Domain.Models.User
+<h2>Create User</h2>
+<form method="post">
+    <div><input name="Name" placeholder="First name" value="@Model.Name" /></div>
+    <div><input name="Surname" placeholder="Last name" value="@Model.Surname" /></div>
+    <div><input name="Email" placeholder="Email" value="@Model.Email" /></div>
+    <button type="submit">Save</button>
+</form>

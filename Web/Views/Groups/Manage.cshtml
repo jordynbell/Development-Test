@@ -1,0 +1,79 @@
+﻿@model Domain.Models.Group
+@{
+    var users = ViewBag.Users as List<Domain.Models.User> ?? new List<Domain.Models.User>();
+    var availableUsers = ViewBag.AvailableUsers as List<Domain.Models.User> ?? new List<Domain.Models.User>();
+}
+
+<h2>Manage Members — @Model.Name</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<h3>Current Members (@users.Count)</h3>
+@if (users.Count == 0)
+{
+    <p>(No users in this group yet)</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in users)
+            {
+                <tr>
+                    <td>@u.Id</td>
+                    <td>@u.Name @u.Surname</td>
+                    <td>@u.Email</td>
+                    <td>
+                        <form method="post" action="@Url.Action("RemoveUser")" style="display:inline">
+                            <input type="hidden" name="groupId" value="@Model.Id" />
+                            <input type="hidden" name="userId" value="@u.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger" 
+                                    onclick="return confirm('Remove @u.Name @u.Surname from this group?')">
+                                Remove
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h3>Add User to Group</h3>
+@if (availableUsers.Count == 0)
+{
+    <p><em>All users are already in this group or no users exist.</em></p>
+}
+else
+{
+    <form method="post" action="@Url.Action("AddUser")" class="form-inline">
+        <input type="hidden" name="groupId" value="@Model.Id" />
+        <div class="form-group">
+            <label for="userId" class="mr-2">Select User:</label>
+            <select name="userId" id="userId" class="form-control mr-2" required>
+                <option value="">-- Choose a user --</option>
+                @foreach (var user in availableUsers)
+                {
+                    <option value="@user.Id">@user.Name @user.Surname (ID: @user.Id)</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Add to Group</button>
+    </form>
+}
+
+<hr />
+<p>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Groups</a>
+</p>
